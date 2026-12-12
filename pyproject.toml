@@ -1,0 +1,23 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "seqmc"
+version = "0.1.0"
+description = "Enumerate maximal Markovian combinations of undirected graphs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Gang-hoo Kim"}]
+keywords = ["graphical models", "Markovian combination", "2-SAT"]
+
+[project.urls]
+Repository = "https://github.com/gkim90/SeqMC"
+Issues = "https://github.com/gkim90/SeqMC/issues"
+Paper = "https://doi.org/10.1016/j.ijar.2026.109717"
+
+[tool.scikit-build]
+wheel.packages = ["src/seqmc"]
+sdist.include = ["cpp/**", "tests/**", "benchmarks/**", "CMakeLists.txt", "CITATION.cff", "LICENSE", "README.ko.md"]
+sdist.exclude = ["dist/**", "**/__pycache__/**", "build/**", ".git/**", ".github/**"]

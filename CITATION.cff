@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the article below when using SeqMC in research."
+title: SeqMC
+type: software
+authors:
+  - family-names: Kim
+    given-names: Gang-hoo
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/gkim90/SeqMC"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Kim
+      given-names: Gang-hoo
+    - family-names: Lee
+      given-names: Namgil
+    - family-names: Kim
+      given-names: Sung-Ho
+  title: "A sequential approach for combining model structures of undirected graphical models"
+  journal: International Journal of Approximate Reasoning
+  volume: 196
+  start: "109717"
+  year: 2026
+  month: 9
+  doi: "10.1016/j.ijar.2026.109717"
