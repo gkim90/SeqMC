@@ -1,0 +1,26 @@
+name: Publish seqmc 0.1.0 to PyPI
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download and verify the two public release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.1.0 --repo gkim90/SeqMC --dir dist \
+            --pattern seqmc-0.1.0-cp312-cp312-win_amd64.whl \
+            --pattern seqmc-0.1.0.tar.gz
+          sha256sum --check --strict <<'HASHES'
+          3750fe63f5d296d07cdd0062cce14a80d9a7ccc591f9279b024093367f49604e  dist/seqmc-0.1.0-cp312-cp312-win_amd64.whl
+          6b913bd1331f63d65454965edd17ef6392f0fead7d6196aa6c26b203ee99d160  dist/seqmc-0.1.0.tar.gz
+          HASHES
+      - name: Publish with PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
